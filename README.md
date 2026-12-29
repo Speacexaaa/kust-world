@@ -2,6 +2,8 @@
 
 **[在浏览器里走走](https://speacexaaa.github.io/kust-world/)**　·　[素材来源](CREDITS.md)　·　[原创代码许可](LICENSE)
 
+[直达地月港 · 天际候船厅](https://speacexaaa.github.io/kust-world/orbit.html?tour=skyharbor&release=17)　从校园按 J 打开「片中奇遇」也能到达。在窗前 09 号放行台按 E，可以留在大厅看起飞、观看实机短片，或检票前往近地轨道。飞船离开后，下一班会从高空返航。在地面的月球联运台可选「上楼」，也可以跟着指示走到升降机。
+
 ![双子楼之间的天空，来自游戏实机](docs/share.jpg)
 
 我想把从憬园走上图书馆的那段坡留在电脑里。走着走着，这张地图上多了一趟能开到极光下的列车。
