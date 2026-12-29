@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {Script} from 'node:vm';
 import {createHash} from 'node:crypto';
+import decodeCampus from './docs/outputs/layers33.js';
 import assert from 'node:assert/strict';
 const root=join(dirname(fileURLToPath(import.meta.url)),'docs');
 const need=rel=>{const f=join(root,rel);assert(statSync(f).size>0,rel);return f};
@@ -17,11 +18,12 @@ for(const [id,,group,art,base] of rows){
  if(art)need('views/'+art+'.webp');
  if(base)assert(ids.has(base),id+' missing stop '+base)
 }
-for(const k of ['station','train','nebula','cloudTowers','loop','shell','hongtu','pale'])assert(ids.has(k),k);
+for(const k of ['station','train','nebula','cloudTowers','loop','shell','hongtu','pale','lift','bank','relay'])assert(ids.has(k),k);
 for(const page of ['index.html','outputs/index.html','orbit.html']){
  const h=text(page);
  for(const [,rel] of h.matchAll(/(?:src|href)="([^"<>\s]+)"/g)){
-  if(/^[a-z./0-9_-]+\.(?:css|js|webp|svg|html)$/i.test(rel))need(join(dirname(page),rel))
+  const file=rel.split(/[?#]/)[0];
+  if(/^[a-z./0-9_-]+\.(?:css|js|webp|svg|html)$/i.test(file))need(join(dirname(page),file))
  }
 }
 const band=text('outputs/band.js'),orbit=text('orbit.html');
@@ -37,4 +39,19 @@ assert.equal(world.readUInt32LE(0),0x46546c67);
 assert.equal(world.readUInt32LE(8),world.length);
 assert.equal(createHash('sha256').update(world).digest('hex'),'9e09440a016da90d34f935919f91b23499c4db4700f00af80c1a2a2293ed8093');
 assert(gunzipSync(read(need(base+'sky.bin'))).length);
+const plan=JSON.parse(text('outputs/transfer/layout.json'));
+const lanes=plan.blocks.map(([key,offset,size])=>{
+ const b=read(need('outputs/transfer/'+key));
+ assert.equal(b.length,size);
+ assert(key.endsWith('-'+createHash('sha256').update(b).digest('hex').slice(0,10)+'.bin'));
+ return gunzipSync(b)
+});
+const original=Buffer.from(decodeCampus(plan,lanes).buffer);
+assert(original.equals(world),'model decoding must be bit-exact');
+assert.equal(createHash('sha256').update(original).digest('hex'),plan.hash);
+assert(text('outputs/stream.js').includes(JSON.stringify(plan)));
+for(const [,img] of text('home.js').matchAll(/^\s*\['(\w+)','\w+','/gm)){
+ need('postcards/'+img+'.webp');need('views/'+img+'.webp')
+}
+console.log(original.length,'identical bytes in GLB, transmitted bytes',plan.blocks.reduce((n,p)=>n+p[2],0));
 console.log('OK',rows.length,'destinations,',tiles.length,'assets in tiles, GLB and scripts verified.');

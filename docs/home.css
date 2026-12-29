@@ -79,8 +79,9 @@ footer span{color:#bbc9cc}
  #guide{font-size:14px}
 }
 @media(max-height:590px) and (min-width:661px){
-  main{min-height:max(100svh,415px)}#intro{padding:12vh 0 0}h1{font-size:43px}.actions>*{height:41px}
-  header{padding-top:10px}section{margin:12px 0}#switcher button{width:102px}
+  main{min-height:max(100svh,344px)}#intro{padding:6svh 0 0}h1{font-size:43px}.actions>*{height:41px}
+  header{padding-top:10px}section{margin:8px 0}#switcher button{width:clamp(96px,11vw,116px)}
+  .actions{margin:14px 0 3px}
   #description,.caption,#hint{display:none}footer{font-size:10px;padding-bottom:9px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
