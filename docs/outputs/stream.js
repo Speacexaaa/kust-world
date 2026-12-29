@@ -11,8 +11,12 @@ function show(){
    const o=document.createElement('div');o.id='net32';o.style.cssText='position:absolute;bottom:5vh;left:0;right:0;text-align:center;font:13px/2 system-ui;letter-spacing:.07em;color:#eee8ce;text-shadow:0 1px 6px #000;background:#101e1c66;width:max-content;max-width:94vw;margin:auto;border-radius:20px;padding:1px 17px';
    s.append(o)
  }
- if(n<w)signal('加载校园　'+Math.min(99,Math.floor(100*n/w))+'%　·　'+(w/1048576).toFixed(1)+' MB');
- else signal('准备场景　·　进入后按 J 选地点')
+ const entry=s.classList.contains('arriving');
+ const ready=n>=w;
+ s.classList.toggle('ready16',ready);
+ if(entry)s.style.setProperty('--progress',String(Math.min(n/w,1)));
+ if(!ready)signal('主模型　'+Math.min(99,Math.floor(100*n/w))+'%　·　'+(w/1e6).toFixed(1)+' MB');
+ else signal(document.readyState==='loading'?'正在准备校园…':'正在布置场景…')
 }
 const load=async path=>{
  for(let trial=0;trial<3;trial++){
@@ -58,10 +62,12 @@ async function grab(path){
  return load(path)
 }
 window.kustLoad32=path=>{if(!cache.has(path)){const result=grab(path);result.catch(()=>{});cache.set(path,result)}return cache.get(path)};
-window.kustFail32=()=>{const a=document.createElement('div');a.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#102825;color:#fff;display:grid;place-content:center;text-align:center;padding:24px;font:16px/1.9 system-ui';
+window.kustFail32??=()=>{const a=document.createElement('div');a.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#102825;color:#fff;display:grid;place-content:center;text-align:center;padding:24px;font:16px/1.9 system-ui';
  a.innerHTML='<strong>校园未能打开</strong><p>请检查网络，并使用开启图形加速的浏览器。</p><a href="" style="color:#ffda95">重新载入</a>　<a href="../" style="color:#ffda95">回到场景页</a>';document.body.append(a)};
-records.set(primary,[0,packed&&typeof Worker==='function'?packed.blocks.reduce((sum,v)=>sum+v[2],0):32027252]);records.set('tiles/sky.bin',[0,1250000]);
-if(location.protocol==='file:'){document.addEventListener('DOMContentLoaded',()=>{window.kustFail32();document.body.lastElementChild.querySelector('p').textContent='请先在仓库根目录运行 python serve.py 或打开已发布的主页。'})}
+records.set(primary,[0,packed&&typeof Worker==='function'?packed.blocks.reduce((sum,v)=>sum+v[2],0):32027252]);records.set('tiles/sky.bin',[0,1072560]);
+show();
+document.addEventListener('DOMContentLoaded',show,{once:true});
+if(location.protocol==='file:'){document.addEventListener('DOMContentLoaded',()=>{window.kustFail32();(document.getElementById('arrival-problem')||document.body.lastElementChild).querySelector('p').textContent='请先在仓库根目录运行 python serve.py 或打开已发布的主页。'})}
 else if(window.DecompressionStream){for(let k of records.keys())window.kustLoad32(k)}
 else document.addEventListener('DOMContentLoaded',window.kustFail32);
 })();

@@ -204,7 +204,7 @@ function route(x){
     if(x.action)dest.searchParams.set('visit',x.id);
     dest.hash='place='+(x.base||x.id)
  }
- if(isHttp)dest.searchParams.set('release','15');
+ if(isHttp)dest.searchParams.set('release','16');
  return dest.href
 }
 async function go(x,arriving=false){

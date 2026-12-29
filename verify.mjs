@@ -32,6 +32,17 @@ for(const k of ['home.js','atlas.js','outputs/stream.js','outputs/campus.js','ou
  const s=text(k);new Script(s,{filename:k});
  if(k.endsWith('campus.js'))for(const [,x] of s.matchAll(/["'](tiles\/[a-zA-Z0-9_.-]+\.(?:bin|webp|png|jpg))["']/g))need('outputs/'+x)
 }
+const foundation=text('outputs/foundation25.js');
+for(let i=0;i<18;i++){
+ const rel=foundation.split('"time29_'+i+'":"')[1].split('"')[0];
+ assert.match(rel,/^folio\/\d\d-[a-f0-9]{12}\.jpg$/);
+ const frame=read(need('outputs/'+rel));
+ assert.equal(frame.readUInt16BE(),0xffd8);
+ assert(rel.endsWith('-'+createHash('sha256').update(frame).digest('hex').slice(0,12)+'.jpg'));
+}
+const windowHTML=text('outputs/index.html');
+assert(windowHTML.indexOf('id="threshold17"')<windowHTML.indexOf('src="band.js'));
+assert(!windowHTML.includes('/*build:doors*/'));
 const base='outputs/tiles/',tiles=readdirSync(join(root,base));
 assert.equal(tiles.filter(x=>/^q.*\.bin$/.test(x)).length,381);
 const world=gunzipSync(read(need(base+'world.bin')));
