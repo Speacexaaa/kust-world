@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-index32>
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#0a1c2b">
+ <title>绕远路回去 · 昆工呈贡校园漫游</title>
+ <meta name="description" content="从昆明理工大学呈贡校区出发，在浏览器里逛一座会做梦的校园。张富贵制作的非官方可探索 3D 世界。">
+ <meta property="og:title" content="绕远路回去 · 昆工呈贡校园漫游">
+ <meta property="og:description" content="按 J，在蜗牛壳、山海列车与星空之间选一扇门。">
+ <meta property="og:image" content="https://speacexaaa.github.io/kust-world/share.jpg">
+ <link rel="icon" href="mark.svg" type="image/svg+xml">
+ <link rel="preload" href="postcards/moonrise.webp" as="image" fetchpriority="high">
+ <link rel="stylesheet" href="home.css">
+ <script defer src="atlas.js"></script>
+ <script defer src="home.js"></script>
+</head>
+<body>
+ <main>
+  <div class="view" aria-hidden="true"><img id="back" src="postcards/moonrise.webp" alt="" fetchpriority="high"><div class="veil"></div></div>
+  <header>
+   <a class="logotype" href="./" aria-label="回到封面"><img src="mark.svg" alt=""><span>昆工呈贡校园漫游<small>CHENGGONG · KUNMING</small></span></a>
+   <nav class="help"><button id="manual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7Q7 3 2 5v14q5-2 10 2 5-4 10-2V5q-5-2-10 2v14"/></svg>怎么玩</button><a href="https://github.com/Speacexaaa/kust-world" target="_blank" rel="noopener">GitHub <span>↗</span></a></nav>
+  </header>
+  <div id="intro">
+    <div class="caption"><i></i><span id="eyebrow">呈贡校区　·　双子楼</span><i></i></div>
+    <h1 id="title">绕远路回去</h1>
+    <div id="description" aria-live="polite">穿过双子楼，沿着你记得的那条路走。</div>
+    <div class="actions">
+     <a id="enter" href="outputs/index.html#place=cloudTowers"><span id="enterlabel">进入校园</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h18m-7-7 7 7-7 7"/></svg></a>
+     <button id="browse"><kbd>J</kbd>所有场景</button>
+    </div>
+    <p id="hint">建议用电脑打开，首次进入需加载 3D 场景</p>
+  </div>
+  <section aria-label="更换出发地"><div id="switcher"></div></section>
+  <footer><span>张富贵制作　·　非官方创作</span><a target="_blank" rel="noopener" href="https://github.com/Speacexaaa/kust-world/blob/main/CREDITS.md">素材与署名</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" lang="en">© OpenStreetMap contributors</a></footer>
+ </main>
+ <dialog id="guide" aria-labelledby="guideTitle">
+  <form method="dialog"><button aria-label="关闭">×</button></form>
+  <h2 id="guideTitle">出发之前</h2>
+  <p>这是一个还在生长的非官方校园。地标有现实原型，也有虚构的场景和故事。请勿用作实地导航。</p>
+  <dl>
+   <dt>W A S D</dt><dd>走动，按住 Shift 跑。按住鼠标拖动视角。</dd>
+   <dt>J</dt><dd>随时换个地方。搜索「蜗牛」「单车」或「车站」，点卡片直达。Shift + J 打开原手册。</dd>
+   <dt>E / Esc</dt><dd>靠近后按 E 互动。Esc 退出眼前的活动。</dd>
+   <dt>V / H</dt><dd>切换视角或隐藏游玩界面。小游戏内以当地提示为准。</dd>
+   <dt>F2</dt><dd>存档保存在当前浏览器。换设备或清理站点数据前先导出。</dd>
+  </dl>
+  <p>推荐近期版 Edge 或 Chrome，开启图形加速。校园会沿路加载，首屏约 85 MB，全部素材约 600 MB。手机可以先翻看场景，复杂玩法更适合键盘和鼠标。</p>
+  <a href="https://github.com/Speacexaaa/kust-world#readme" target="_blank" rel="noopener">下载与本地运行说明 ↗</a>
+ </dialog>
+ <noscript>请启用 JavaScript 以进入校园。</noscript>
+</body>
+</html>
