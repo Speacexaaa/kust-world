@@ -30788,9 +30788,26 @@ function* spreadingTree22(C,g){
     mesh.setMatrixAt(0,new T.Matrix4());mesh.name=name;mesh.castShadow=mesh.receiveShadow=true;g.add(mesh);return mesh
  }
  yield;
- const bark=woodland[0]?.userData?.lod?.leaf[0]?.map?.clone();
- if(bark){bark.wrapS=bark.wrapT=T.RepeatWrapping;bark.needsUpdate=true}
- merged('樟树 · 盘曲的气根',v,st,c,t,new T.MeshLambertMaterial({map:bark||null,color:bark?0xe7d5b3:0x714e38,vertexColors:true,side:T.DoubleSide}));
+ // Bark atlas ready only after its image load. Share it with the grove and
+ // leave its lifetime to textures8, independent of mounting this bench.
+ const bark=woodland[0]?.userData?.lod?.leaf[0]?.map;
+ const trunkSkin=new T.MeshLambertMaterial({color:0x714e38,vertexColors:true,side:T.DoubleSide});
+ const aerial=merged('樟树 · 盘曲的气根',v,st,c,t,trunkSkin);
+ if(bark){
+    const bindBark=()=>{
+       if(!bark.image?.width||bark.image.complete===false)return false;
+       bark.userData.sharedSpray19=true;
+       trunkSkin.color.setHex(0xe7d5b3);trunkSkin.map=bark;trunkSkin.needsUpdate=true;
+       return true
+    };
+    if(!bindBark()){
+       const prior=aerial.onBeforeRender;
+       aerial.onBeforeRender=function(...args){
+          if(bindBark())this.onBeforeRender=prior;
+          return prior.apply(this,args)
+       }
+    }
+ }
  yield;
  const foliage=leafMotion22(T,C.fields22.clock);
  const canopy=merged('树冠 · 四面散射',lv,lu,lc,li,foliage);

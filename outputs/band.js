@@ -11536,13 +11536,13 @@ function printVoice25(){
 function paperCover25(){
  const root=one('#threshold17');
  if(!root||root.hidden||!one('#thresholdTitle17')||location.hash&&location.hash!=='#place=dawn25')return;
- if(root.classList.contains('swept'))return true;
+ if(root.classList.contains('swept')||root.classList.contains('arriving'))return true;
  const f=one('.threshold-image',root);
  root.classList.add('fold25');
  const c=document.createElement('canvas');c.width=c.height=min(1584,max(800,round(innerHeight*1.143)));
  c.setAttribute('aria-hidden','true');f.append(c);copperType25(c,4);
  one('#thresholdTitle17').innerHTML='<span>你没能看见的</span><em>明天</em>';
- one('#thresholdHint17').innerHTML='拖动环顾　 WASD 行走　 E 互动　 J 翻开手册';
+ one('#thresholdHint17').innerHTML='拖动环顾　 WASD 行走　 E 互动　 J 选择场景';
  const q=one('.threshold-word',root);
  q.append(document.createTextNode('　　／　　第二篇'));
  const close=new MutationObserver(()=>{
@@ -37176,7 +37176,7 @@ function route(x){
     if(x.action)dest.searchParams.set('visit',x.id);
     dest.hash='place='+(x.base||x.id)
  }
- if(isHttp)dest.searchParams.set('release','15');
+ if(isHttp)dest.searchParams.set('release','16');
  return dest.href
 }
 async function go(x,arriving=false){

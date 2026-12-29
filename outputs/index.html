@@ -1385,7 +1385,7 @@ body.roam17:is(.inAir13,.boarding13) #walkHelp .more{display:none!important}
 @media(max-width:340px){#xp16 #wild17 .dewtools button{min-width:65px;padding:8px 12px}}
 
 </style>
-<script>window.cut25="800u"</script><script src="stream.js?r=15"></script><script src="band.js?r=15"></script><script src="foundation25.js?r=15"></script></head>
+<script>window.cut25="800u"</script></head>
 <body><div id="threshold17" role="status" aria-live="polite" hidden>
   <div class="threshold-image"></div>
   <div class="threshold-copy">
@@ -1554,7 +1554,72 @@ const firstLight17=(()=>{
  return {step,frame,finish,get shown(){return !done}}
 })();
 </script>
-<section id="xp16" hidden aria-label="校园奇遇">
+<!-- arrival16 -->
+<style>
+#threshold17.arriving{background:radial-gradient(ellipse at 72% 22%,#255056,#102935 62%,#07131b);z-index:60000}
+#threshold17.arriving .threshold-image{inset:0;filter:none;transform:none;opacity:1;background-position:center center}
+#threshold17.arriving::after{background:linear-gradient(90deg,#041827a6,transparent 78%),linear-gradient(0deg,#04131cf5,#08161e77 33%,transparent 78%)}
+#threshold17.arriving .threshold-copy{bottom:max(10%,env(safe-area-inset-bottom));left:max(7.4%,env(safe-area-inset-left));width:min(85%,840px);text-shadow:0 2px 14px #051725}
+#threshold17.arriving .threshold-word{font:500 clamp(12px,1vw,16px)/1.45 system-ui,sans-serif;letter-spacing:.16em}
+#threshold17.arriving .threshold-word svg{height:22px;width:26px}
+#threshold17.arriving strong{font-size:clamp(31px,5vw,74px);letter-spacing:.063em;margin:.32em 0 .29em}
+#threshold17.arriving #thresholdHint17{font:400 clamp(14px,1.16vw,18px)/1.69 system-ui,sans-serif;letter-spacing:.04em;color:#f0f2f4}
+#threshold17.arriving .threshold-load{margin-top:clamp(18px,4vh,48px);gap:10px 14px;display:flex;flex-wrap:wrap;align-items:center}
+#threshold17.arriving .threshold-load span{width:clamp(120px,24vw,324px);background:#e6f3f549}
+#threshold17.arriving .threshold-load span::before{width:100%;animation:none;transform:scaleX(var(--progress,0));transform-origin:0 50%;transition:transform .28s}
+#threshold17.arriving.ready16 .threshold-load span::before{animation:passing17 1.6s ease-in-out infinite;width:50%;transition:none}
+#threshold17.arriving .threshold-load i{font:500 12px/1.6 system-ui,sans-serif;letter-spacing:.07em;font-variant-numeric:tabular-nums}
+#threshold17.arriving #thresholdStep17{display:none}
+#threshold17.arriving .back16{position:absolute;top:max(4.3%,env(safe-area-inset-top),15px);left:max(7.4%,env(safe-area-inset-left));z-index:2;pointer-events:auto;padding:9px 16px 9px 12px;display:flex;align-items:center;gap:7px;text-decoration:none;color:#fff5db;background:#061d2da8;font:14px/1.5 system-ui,sans-serif;letter-spacing:.06em;border:1px solid #f0f5f344;border-radius:40px}
+#threshold17.arriving .back16:hover,#threshold17.arriving .back16:focus-visible{background:#193444;outline:1px solid #f3d599}
+#threshold17.arriving.swept .back16{pointer-events:none;visibility:hidden}
+@media(max-width:520px){#threshold17.arriving .threshold-load{flex-direction:column;align-items:flex-start}#threshold17.arriving .threshold-load span{width:min(82vw,330px)}}
+@media(max-height:440px){#threshold17.arriving .threshold-copy{bottom:max(8%,env(safe-area-inset-bottom))}#threshold17.arriving strong{font-size:clamp(26px,8.7vh,38px)}#threshold17.arriving .back16{padding:5px 11px;font-size:12px}#threshold17.arriving .threshold-load{margin-top:13px}}
+@media(prefers-reduced-motion:reduce){#threshold17.arriving .threshold-load span::before,#threshold17.arriving.ready16 .threshold-load span::before{transition:none;animation:none;width:100%}}
+</style>
+<script>
+(()=>{
+ 'use strict';
+ const layer=document.getElementById('threshold17');
+ const showProblem=()=>{
+    if(document.getElementById('arrival-problem'))return;
+    const o=document.createElement('div');o.id='arrival-problem';o.setAttribute('role','alert');
+    o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#081d29;color:#fff;display:grid;place-content:center;text-align:center;padding:24px;font:16px/1.9 system-ui';
+    o.innerHTML='<strong>校园未能打开</strong><p>请检查网络，并使用开启图形加速的浏览器。</p><a style="color:#ffda95">重新载入</a><a href="../" style="color:#ffda95">回到场景页</a>';
+    o.querySelector('a').href=location.href;
+    o.querySelector('a').onclick=e=>{e.preventDefault();location.reload()};
+    document.body.append(o)
+ };
+ window.kustFail32=showProblem;
+ // A failed parser script must not leave users looking at a poster forever.
+ const failed=e=>{if(e.target instanceof HTMLScriptElement&&e.target.src)showProblem()};
+ window.addEventListener('error',failed,true);
+ window.addEventListener('DOMContentLoaded',()=>window.removeEventListener('error',failed,true),{once:true});
+ if(layer.hidden||layer.classList.contains('begin24'))return;
+ const cards={"shell":["uncial24","蜗牛的书房","拖动仰望穹顶，WASD 漫游","postcards/iris"],"loop":["band24","把路骑成一个环","W 骑行，V 切视角","views/pedal"],"nebula":["hall25","宇宙的一生","R 调速，空格暂停，F 切视野","postcards/epoch"],"train":["lime24","山海线","从西窗上车，看山海变换","postcards/range"],"eye":["dawn25","借蝴蝶的眼睛","拖动看四周，C 归还视角","postcards/glide"],"cloudTowers":["cloudTowers","双子楼","拖动环顾，WASD 行走，按 J 选择场景。","postcards/moonrise"],"station":["lime24","还早站 · 西窗号","走到发光的踏板前，按 E 上车","views/rail"],"relay":["airside","晴昼空间站","走向观景窗，两侧可互动","views/deck"],"bank":["palm3","坡道旁的两把椅子","E 坐下，可以在两地接着画","postcards/bank"],"lift":["airside","太空电梯","面对玻璃舱按 E，随时可以返回","postcards/skycar"],"tree":["tree","风向树 · 茶垄","往树下走，听听风吹过草叶的声音。","postcards/awake"],"loopEast":["bound24","从憬园骑到另一面","W 骑行，V 切视角","views/spoke"],"balloon":["greenWalk","热气球之旅","跟随气球出发","views/balloons"],"film":["mingde","云上短片","切入云端镜头","views/wings"],"story-a":["prints","被退回的星期四","进入校园故事",""],"story-f":["prints","相框外的末班车","进入校园故事",""],"story-g":["prints","免费的九分钟","进入校园故事",""],"story-i":["prints","三个第一志愿","进入校园故事",""],"story-j":["prints","一星好评","进入校园故事",""],"play-park":["park","林间迷宫","选择难度后开始",""],"play-shuttle":["shuttle","羽毛球","选择难度后开始",""],"play-chess":["chess","中国象棋","选择难度后开始",""]};
+ const requested=new URLSearchParams(location.search).get('visit'),base=location.hash.slice(7);
+ const pick=Object.hasOwn(cards,requested)&&cards[requested][0]===base?requested:base;
+ const card=Object.hasOwn(cards,pick)?cards[pick]:null;
+ const phone=matchMedia('(pointer:coarse)').matches;
+ const title=document.getElementById('thresholdTitle17'),hint=document.getElementById('thresholdHint17');
+ const waiting=document.createElement('i');waiting.id='net32';waiting.textContent='正在连接校园';
+ const home=document.createElement('a');home.href='../';home.className='back16';
+ home.innerHTML='<svg width="16" height="16" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 3l-7 7 7 7M2 10h16"/></svg>重新选景';
+ if(pick==='dawn25')return;
+ layer.classList.add('arriving');
+ if(card){
+    const [,name,tip,image]=card;
+    if(image)layer.firstElementChild.style.backgroundImage='url("../'+image+'.webp")';
+    title.textContent=name;
+    if(tip)hint.textContent=tip
+ }
+ if(phone)hint.textContent='横屏游玩，轻触「场景」换个地方。';
+ layer.querySelector('.threshold-load').append(waiting);
+ layer.append(home)
+})();
+</script>
+<!-- /arrival16 -->
+<script src="stream.js?r=16"></script><script src="band.js?r=16"></script><script src="foundation25.js?r=16"></script><section id="xp16" hidden aria-label="校园奇遇">
   <div id="activity16" hidden></div>
   <div id="book16" hidden role="dialog" aria-label="校园奇遇手册">
     <div class="bookbody">
@@ -1667,8 +1732,8 @@ const firstLight17=(()=>{
 </dialog>
 <div id="err" hidden>当前浏览器未能加载三维场景，请使用支持 WebGL 的新版浏览器。渲染图仍可查看。</div>
 <div id="status" role="status" hidden>正在载入校园…</div>
-<script src="three160.js?r=15"></script>
-<script src="campus.js?r=15"></script>
+<script src="three160.js?r=16"></script>
+<script src="campus.js?r=16"></script>
 <style>
 #recWalk{position:fixed;left:var(--m);bottom:128px;width:142px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:6px 8px;font-size:13px;background:#14231fea;color:#fff8ec;border:1px solid #ffffff55;border-radius:10px;box-shadow:0 2px 8px #1112;font-variant-numeric:tabular-nums}
 #recWalk:hover{background:#243931}#recWalk::before{content:"";height:10px;width:10px;flex:none;border-radius:50%;background:#ff806d;outline:1px solid #ffae9e;outline-offset:2px}
