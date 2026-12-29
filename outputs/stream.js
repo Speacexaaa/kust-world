@@ -30,10 +30,37 @@ const load=async path=>{
   finally{clearTimeout(to)}
  }
 };
-window.kustLoad32=path=>{if(!cache.has(path)){const result=load(path);result.catch(()=>{});cache.set(path,result)}return cache.get(path)};
+const packed={"hash":"9e09440a016da90d34f935919f91b23499c4db4700f00af80c1a2a2293ed8093","length":80799012,"start":12075208,"blocks":[["base0-e6dea9acb7.bin",0,7914325],["base1-f86d41ba18.bin",12075208,3850332],["base2-cd734efa8e.bin",29256159,3084939],["base3-44d860266d.bin",46437110,2050692],["base4-8ab2540451.bin",63618061,263752]],"layout":"zz"};
+const primary='tiles/world.bin';
+function fromLayers(){
+ return new Promise((ready,fail)=>{
+    const worker=new Worker('layers33.js?r=15'),rec=records.get(primary);
+    let to,pending=true;
+    const stop=(done,v)=>{if(!pending)return;pending=false;worker.terminate();clearTimeout(to);done(v)};
+    const pulse=ms=>{clearTimeout(to);to=setTimeout(()=>stop(fail,Error('model timeout')),ms)};
+    pulse(52000);
+    worker.onerror=ev=>{ev.preventDefault();stop(fail,Error('model worker'))};
+    worker.onmessageerror=()=>stop(fail,Error('model transfer'));
+    worker.onmessage=({data})=>{
+      if(data.file?.byteLength===packed.length){
+        rec[0]=rec[1];show();stop(ready,new Uint8Array(data.file))
+      }else if(Number.isFinite(data.bytes)){
+        rec[0]=Math.min(rec[1]-1,data.bytes);show();pulse(51000)
+      }else stop(fail,Error('model decode'))
+    };
+    worker.postMessage(packed)
+ })
+}
+async function grab(path){
+ if(path===primary&&packed&&typeof Worker==='function'){
+    try{return await fromLayers()}catch{records.set(primary,[0,32027252]);signal('正在切换备用下载…')}
+ }
+ return load(path)
+}
+window.kustLoad32=path=>{if(!cache.has(path)){const result=grab(path);result.catch(()=>{});cache.set(path,result)}return cache.get(path)};
 window.kustFail32=()=>{const a=document.createElement('div');a.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#102825;color:#fff;display:grid;place-content:center;text-align:center;padding:24px;font:16px/1.9 system-ui';
  a.innerHTML='<strong>校园未能打开</strong><p>请检查网络，并使用开启图形加速的浏览器。</p><a href="" style="color:#ffda95">重新载入</a>　<a href="../" style="color:#ffda95">回到场景页</a>';document.body.append(a)};
-records.set('tiles/world.bin',[0,32027252]);records.set('tiles/sky.bin',[0,1250000]);
+records.set(primary,[0,packed&&typeof Worker==='function'?packed.blocks.reduce((sum,v)=>sum+v[2],0):32027252]);records.set('tiles/sky.bin',[0,1250000]);
 if(location.protocol==='file:'){document.addEventListener('DOMContentLoaded',()=>{window.kustFail32();document.body.lastElementChild.querySelector('p').textContent='请先在仓库根目录运行 python serve.py 或打开已发布的主页。'})}
 else if(window.DecompressionStream){for(let k of records.keys())window.kustLoad32(k)}
 else document.addEventListener('DOMContentLoaded',window.kustFail32);
